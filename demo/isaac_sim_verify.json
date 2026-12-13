@@ -1,0 +1,54 @@
+{
+  "usda": "/home/aimsgroupuol/AIMSgeneral/Gyanateet/banana_sim/demo/physics_proxies.usda",
+  "n_static_colliders": 1,
+  "n_rigid_bodies": 2,
+  "steps": 120,
+  "objects": {
+    "/World/Obj_2_blue_rectangular_block": {
+      "is_rigid": true,
+      "init_pos_m": [
+        -0.1199,
+        -0.00304,
+        0.06175
+      ],
+      "final_pos_m": [
+        -0.11991,
+        -0.00304,
+        0.05825
+      ],
+      "dz_mm": -3.504,
+      "stable": true
+    },
+    "/World/Obj_3_orange_rectangular_block": {
+      "is_rigid": true,
+      "init_pos_m": [
+        0.13986,
+        0.01714,
+        0.04593
+      ],
+      "final_pos_m": [
+        0.13986,
+        0.01713,
+        0.04407
+      ],
+      "dz_mm": -1.862,
+      "stable": true
+    },
+    "/World/Obj_1_wood_support_slab": {
+      "is_rigid": false,
+      "init_pos_m": [
+        -3e-05,
+        -0.00017,
+        -0.01966
+      ],
+      "final_pos_m": [
+        -3e-05,
+        -0.00017,
+        -0.01966
+      ],
+      "dz_mm": 0.0,
+      "stable": true
+    }
+  },
+  "all_stable": true
+}

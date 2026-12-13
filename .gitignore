@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+predicted/
+predicted_da2/
+predicted_da2_scaled/
+da2_scene_raw/
+da2_scene_refined/
+.DS_Store
