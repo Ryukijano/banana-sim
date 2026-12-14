@@ -1,0 +1,72 @@
+{
+  "snap_tol_m": 0.4,
+  "n_corrections": 13,
+  "corrections": [
+    {
+      "object": "car_wheel_front",
+      "type": "support_snap",
+      "dz_mm": 289.228
+    },
+    {
+      "object": "car_wheel_rear",
+      "type": "support_snap",
+      "dz_mm": 241.352
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": 162.911
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_snap",
+      "dz_mm": 349.771
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "support_snap",
+      "dz_mm": 212.678
+    },
+    {
+      "object": "car_wheel_front",
+      "type": "non_penetration_y",
+      "dz_mm": -107.97
+    },
+    {
+      "object": "car_wheel_rear",
+      "type": "non_penetration_y",
+      "dz_mm": -73.896
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "non_penetration_z",
+      "dz_mm": -298.051
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": 361.045
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "support_snap",
+      "dz_mm": -63.095
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_snap",
+      "dz_mm": 361.045
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": -63.095
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_snap",
+      "dz_mm": -63.095
+    }
+  ],
+  "usda": "benchmark/car_geometry/phys_out_DepthPro/physics_proxies_repaired.usda"
+}

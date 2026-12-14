@@ -1,0 +1,100 @@
+{
+  "usda": "/home/aimsgroupuol/AIMSgeneral/Gyanateet/banana_sim/benchmark/car_geometry/oracle_out/physics_proxies_repaired.usda",
+  "n_static_colliders": 1,
+  "n_rigid_bodies": 5,
+  "steps": 120,
+  "floor_reference_z": -1.0,
+  "objects": {
+    "/World/Obj_2_car_body_teal": {
+      "is_rigid": true,
+      "init_pos_m": [
+        0.00378,
+        -0.00509,
+        0.3025
+      ],
+      "final_pos_m": [
+        0.00378,
+        -0.00508,
+        0.3025
+      ],
+      "dz_mm": -0.003,
+      "stable": true
+    },
+    "/World/Obj_3_car_cabin_teal": {
+      "is_rigid": true,
+      "init_pos_m": [
+        0.00139,
+        -0.00634,
+        0.79972
+      ],
+      "final_pos_m": [
+        0.00139,
+        -0.00631,
+        0.79971
+      ],
+      "dz_mm": -0.007,
+      "stable": true
+    },
+    "/World/Obj_4_car_windshield": {
+      "is_rigid": true,
+      "init_pos_m": [
+        0.52689,
+        -0.00123,
+        0.775
+      ],
+      "final_pos_m": [
+        0.52689,
+        -0.00121,
+        0.77499
+      ],
+      "dz_mm": -0.01,
+      "stable": true
+    },
+    "/World/Obj_5_car_wheel_front": {
+      "is_rigid": true,
+      "init_pos_m": [
+        0.80052,
+        -0.5473,
+        0.20449
+      ],
+      "final_pos_m": [
+        0.80052,
+        -0.54731,
+        0.20449
+      ],
+      "dz_mm": -0.001,
+      "stable": true
+    },
+    "/World/Obj_6_car_wheel_rear": {
+      "is_rigid": true,
+      "init_pos_m": [
+        -0.79958,
+        -0.54486,
+        0.2042
+      ],
+      "final_pos_m": [
+        -0.79958,
+        -0.54485,
+        0.2042
+      ],
+      "dz_mm": 0.0,
+      "stable": true
+    },
+    "/World/Obj_1_asphalt_ground": {
+      "is_rigid": false,
+      "init_pos_m": [
+        -0.79923,
+        0.89646,
+        0.0
+      ],
+      "final_pos_m": [
+        -0.79923,
+        0.89646,
+        0.0
+      ],
+      "dz_mm": 0.0,
+      "stable": true
+    }
+  },
+  "all_stable": true
+}

@@ -7,3 +7,8 @@ predicted_da2_scaled/
 da2_scene_raw/
 da2_scene_refined/
 .DS_Store
+__pycache__/
+*.pyc
+real_test/
+benchmark/*/phys_in_*/
+benchmark/*/oracle_in/

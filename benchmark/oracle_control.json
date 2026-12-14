@@ -1,0 +1,18 @@
+{
+  "glass_mirrors": {
+    "all_stable": true,
+    "max_dz_mm": 1.563
+  },
+  "stack_flush": {
+    "all_stable": false,
+    "max_dz_mm": 155.663
+  },
+  "car_geometry": {
+    "all_stable": false,
+    "max_dz_mm": 247.416
+  },
+  "room_scale": {
+    "all_stable": false,
+    "max_dz_mm": 339.17
+  }
+}

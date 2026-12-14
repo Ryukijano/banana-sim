@@ -1,0 +1,9 @@
+[loop] glass_mirrors/DA2_Metric tol=0.02: stable=False max_dz=261.3mm corr=0
+[loop] glass_mirrors/DA2_Metric tol=0.05: stable=False max_dz=261.3mm corr=0
+[loop] glass_mirrors/DA2_Metric tol=0.1: stable=False max_dz=261.3mm corr=0
+[loop] glass_mirrors/DA2_Metric tol=0.2: stable=True max_dz=0.1mm corr=1
+[loop] glass_mirrors/DepthPro tol=0.02: stable=False max_dz=43.4mm corr=0
+[loop] glass_mirrors/DepthPro tol=0.05: stable=True max_dz=0.0mm corr=1
+[loop] glass_mirrors/Marigold tol=0.02: stable=False max_dz=115.7mm corr=20
+[loop] glass_mirrors/Marigold tol=0.05: stable=False max_dz=115.7mm corr=20
+[loop] glass_mirrors/Marigold tol=0.1: stable=False max_dz=115.7mm corr=20

@@ -1,0 +1,84 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1.0
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "PhysicsScene"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+
+    def Cube "Obj_1_wood_floor" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.650, 0.450, 0.280)]
+        double3 xformOp:translate = (1.053327, 1.159046, -0.507796)
+        float3 xformOp:scale = (6.306356, 6.507510, 0.333146)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Obj_2_back_wall" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.180, 0.420, 0.850)]
+        double3 xformOp:translate = (1.129156, 4.367589, 1.383045)
+        float3 xformOp:scale = (5.824506, 0.881316, 3.606738)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Obj_4_ceiling" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.920, 0.480, 0.140)]
+        double3 xformOp:translate = (1.376580, 1.419025, 3.200085)
+        float3 xformOp:scale = (5.820475, 5.977939, 0.223896)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Obj_5_dining_table" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.250, 0.720, 0.380)]
+        double3 xformOp:translate = (1.068724, 1.554315, -0.002300)
+        float3 xformOp:scale = (2.469349, 3.393575, 0.890965)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Obj_6_sofa_base" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.750, 0.280, 0.650)]
+        double3 xformOp:translate = (3.345837, 2.427499, 0.035391)
+        float3 xformOp:scale = (2.421996, 3.560144, 0.610870)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        float physics:mass = 3160.3910
+    }
+
+    def Cube "Obj_7_sofa_back" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.650, 0.450, 0.280)]
+        double3 xformOp:translate = (2.973442, 1.642506, 0.547993)
+        float3 xformOp:scale = (1.166638, 2.066924, 0.597888)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        float physics:mass = 865.0315
+    }
+
+}

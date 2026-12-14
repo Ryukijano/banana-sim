@@ -1,0 +1,87 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1.0
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "PhysicsScene"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+
+    def Cube "Obj_1_asphalt_ground" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.650, 0.450, 0.280)]
+        double3 xformOp:translate = (0.450338, -0.940584, 0.523488)
+        float3 xformOp:scale = (4.852051, 4.426190, 0.446650)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Obj_2_car_body_teal" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.180, 0.420, 0.850)]
+        double3 xformOp:translate = (0.654593, -1.039662, 0.764475)
+        float3 xformOp:scale = (1.526029, 0.912982, 0.361145)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        float physics:mass = 301.8967
+    }
+
+    def Cube "Obj_3_car_cabin_teal" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.920, 0.480, 0.140)]
+        double3 xformOp:translate = (0.655722, -1.090328, 1.044256)
+        float3 xformOp:scale = (0.753601, 0.631047, 0.297951)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        float physics:mass = 85.0156
+    }
+
+    def Cube "Obj_4_car_windshield" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.250, 0.720, 0.380)]
+        double3 xformOp:translate = (0.657764, -0.109931, 0.952637)
+        float3 xformOp:scale = (0.778786, 2.333881, 0.388900)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        float physics:mass = 424.1167
+    }
+
+    def Cube "Obj_5_car_wheel_front" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.750, 0.280, 0.650)]
+        double3 xformOp:translate = (1.208504, -1.377844, 0.605156)
+        float3 xformOp:scale = (0.281784, 0.107870, 0.295143)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        float physics:mass = 5.3827
+    }
+
+    def Cube "Obj_6_car_wheel_rear" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.650, 0.450, 0.280)]
+        double3 xformOp:translate = (0.159758, -1.464812, 0.649533)
+        float3 xformOp:scale = (0.267637, 0.084910, 0.288143)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        float physics:mass = 3.9289
+    }
+
+}

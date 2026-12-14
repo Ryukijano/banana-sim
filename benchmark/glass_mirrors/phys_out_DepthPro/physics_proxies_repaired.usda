@@ -1,0 +1,72 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    metersPerUnit = 1.0
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "PhysicsScene"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+
+    def Cube "Obj_1_white_tabletop" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.650, 0.450, 0.280)]
+        double3 xformOp:translate = (-0.001289, 0.842254, -0.614892)
+        float3 xformOp:scale = (2.114499, 1.944296, 0.140171)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Obj_2_red_opaque_block" (
+        prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsCollisionAPI", "PhysicsMassAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.180, 0.420, 0.850)]
+        double3 xformOp:translate = (0.318838, 0.950020, -0.336974)
+        float3 xformOp:scale = (0.220287, 0.531031, 0.415665)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        float physics:mass = 29.1745
+    }
+
+    def Cube "Obj_3_vertical_mirror_panel" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.920, 0.480, 0.140)]
+        double3 xformOp:translate = (0.672207, 1.093630, -0.189394)
+        float3 xformOp:scale = (0.191722, 1.570572, 0.854959)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Obj_4_transparent_glass_pane" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.250, 0.720, 0.380)]
+        double3 xformOp:translate = (-0.568270, 0.961598, -0.253975)
+        float3 xformOp:scale = (0.227262, 1.023219, 0.600929)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+    def Cube "Obj_5_green_block_behind_glass" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        double size = 1.0
+        color3f[] primvars:displayColor = [(0.750, 0.280, 0.650)]
+        double3 xformOp:translate = (-0.815180, 0.874840, -0.413719)
+        float3 xformOp:scale = (0.277714, 0.432971, 0.314304)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+
+}

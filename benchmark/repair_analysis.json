@@ -1,0 +1,154 @@
+[
+  {
+    "scene": "glass_mirrors",
+    "model": "DA2_Metric",
+    "final_stable": true,
+    "repaired_at_tol": 0.2,
+    "n_attempts": 4,
+    "first_attempt_max_dz_mm": 261.345,
+    "n_corrections": 1,
+    "total_correction_mm": 261.4,
+    "max_correction_mm": 261.4
+  },
+  {
+    "scene": "glass_mirrors",
+    "model": "DepthPro",
+    "final_stable": true,
+    "repaired_at_tol": 0.05,
+    "n_attempts": 2,
+    "first_attempt_max_dz_mm": 43.412,
+    "n_corrections": 1,
+    "total_correction_mm": 43.4,
+    "max_correction_mm": 43.4
+  },
+  {
+    "scene": "glass_mirrors",
+    "model": "Marigold",
+    "final_stable": true,
+    "repaired_at_tol": 0.2,
+    "n_attempts": 4,
+    "first_attempt_max_dz_mm": 115.666,
+    "n_corrections": 1,
+    "total_correction_mm": 166.2,
+    "max_correction_mm": 166.2
+  },
+  {
+    "scene": "glass_mirrors",
+    "model": "MoGe",
+    "final_stable": true,
+    "repaired_at_tol": 0.02,
+    "n_attempts": 1,
+    "first_attempt_max_dz_mm": 0.1,
+    "n_corrections": 1,
+    "total_correction_mm": 22.4,
+    "max_correction_mm": 22.4
+  },
+  {
+    "scene": "stack_flush",
+    "model": "DA2_Metric",
+    "final_stable": false,
+    "repaired_at_tol": null,
+    "n_attempts": 5,
+    "first_attempt_max_dz_mm": 461.037
+  },
+  {
+    "scene": "stack_flush",
+    "model": "DepthPro",
+    "final_stable": false,
+    "repaired_at_tol": null,
+    "n_attempts": 5,
+    "first_attempt_max_dz_mm": 9522.964
+  },
+  {
+    "scene": "stack_flush",
+    "model": "Marigold",
+    "final_stable": false,
+    "repaired_at_tol": null,
+    "n_attempts": 5,
+    "first_attempt_max_dz_mm": 15458.095
+  },
+  {
+    "scene": "stack_flush",
+    "model": "MoGe",
+    "final_stable": false,
+    "repaired_at_tol": null,
+    "n_attempts": 5,
+    "first_attempt_max_dz_mm": 763.74
+  },
+  {
+    "scene": "car_geometry",
+    "model": "DA2_Metric",
+    "final_stable": true,
+    "repaired_at_tol": 0.4,
+    "n_attempts": 5,
+    "first_attempt_max_dz_mm": 400.312,
+    "n_corrections": 11,
+    "total_correction_mm": 2190.0,
+    "max_correction_mm": 421.8
+  },
+  {
+    "scene": "car_geometry",
+    "model": "DepthPro",
+    "final_stable": false,
+    "repaired_at_tol": null,
+    "n_attempts": 5,
+    "first_attempt_max_dz_mm": 562.22
+  },
+  {
+    "scene": "car_geometry",
+    "model": "Marigold",
+    "final_stable": false,
+    "repaired_at_tol": null,
+    "n_attempts": 5,
+    "first_attempt_max_dz_mm": 20990.277
+  },
+  {
+    "scene": "car_geometry",
+    "model": "MoGe",
+    "final_stable": false,
+    "repaired_at_tol": null,
+    "n_attempts": 5,
+    "first_attempt_max_dz_mm": 2423.98
+  },
+  {
+    "scene": "room_scale",
+    "model": "DA2_Metric",
+    "final_stable": true,
+    "repaired_at_tol": 0.1,
+    "n_attempts": 3,
+    "first_attempt_max_dz_mm": 71.179,
+    "n_corrections": 3,
+    "total_correction_mm": 260.4,
+    "max_correction_mm": 168.7
+  },
+  {
+    "scene": "room_scale",
+    "model": "DepthPro",
+    "final_stable": false,
+    "repaired_at_tol": null,
+    "n_attempts": 5,
+    "first_attempt_max_dz_mm": 496.364
+  },
+  {
+    "scene": "room_scale",
+    "model": "Marigold",
+    "final_stable": true,
+    "repaired_at_tol": 0.2,
+    "n_attempts": 4,
+    "first_attempt_max_dz_mm": 22048.792,
+    "n_corrections": 6,
+    "total_correction_mm": 545.6,
+    "max_correction_mm": 169.6
+  },
+  {
+    "scene": "room_scale",
+    "model": "MoGe",
+    "final_stable": true,
+    "repaired_at_tol": 0.2,
+    "n_attempts": 4,
+    "first_attempt_max_dz_mm": 163.561,
+    "n_corrections": 41,
+    "total_correction_mm": 564.4,
+    "max_correction_mm": 242.5
+  }
+]

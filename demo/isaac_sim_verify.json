@@ -3,6 +3,7 @@
   "n_static_colliders": 1,
   "n_rigid_bodies": 2,
   "steps": 120,
+  "floor_reference_z": -1.0197,
   "objects": {
     "/World/Obj_2_blue_rectangular_block": {
       "is_rigid": true,

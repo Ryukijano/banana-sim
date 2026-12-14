@@ -1,0 +1,12 @@
+{
+  "snap_tol_m": 0.05,
+  "n_corrections": 1,
+  "corrections": [
+    {
+      "object": "red_opaque_block",
+      "type": "support_snap",
+      "dz_mm": 43.412
+    }
+  ],
+  "usda": "benchmark/glass_mirrors/phys_out_DepthPro/physics_proxies_repaired.usda"
+}

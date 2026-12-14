@@ -1,0 +1,72 @@
+[loop] glass_mirrors/DA2_Metric tol=0.02: stable=False max_dz=261.3mm corr=0
+[loop] glass_mirrors/DA2_Metric tol=0.05: stable=False max_dz=261.3mm corr=0
+[loop] glass_mirrors/DA2_Metric tol=0.1: stable=False max_dz=261.3mm corr=0
+[loop] glass_mirrors/DA2_Metric tol=0.2: stable=True max_dz=0.1mm corr=1
+[loop] glass_mirrors/DepthPro tol=0.02: stable=False max_dz=43.4mm corr=0
+[loop] glass_mirrors/DepthPro tol=0.05: stable=True max_dz=0.0mm corr=1
+[loop] glass_mirrors/Marigold tol=0.02: stable=False max_dz=115.7mm corr=20
+[loop] glass_mirrors/Marigold tol=0.05: stable=False max_dz=115.7mm corr=20
+[loop] glass_mirrors/Marigold tol=0.1: stable=False max_dz=115.7mm corr=20
+[loop] glass_mirrors/Marigold tol=0.2: stable=True max_dz=0.0mm corr=1
+[loop] glass_mirrors/MoGe tol=0.02: stable=True max_dz=0.1mm corr=1
+[loop] stack_flush/DA2_Metric tol=0.02: stable=False max_dz=461.0mm corr=1
+[loop] stack_flush/DA2_Metric tol=0.05: stable=False max_dz=461.0mm corr=1
+[loop] stack_flush/DA2_Metric tol=0.1: stable=False max_dz=145.4mm corr=21
+[loop] stack_flush/DA2_Metric tol=0.2: stable=False max_dz=174.6mm corr=4
+[loop] stack_flush/DA2_Metric tol=0.4: stable=False max_dz=148.5mm corr=4
+[loop] stack_flush/DepthPro tol=0.02: stable=False max_dz=9523.0mm corr=1
+[loop] stack_flush/DepthPro tol=0.05: stable=False max_dz=163.1mm corr=4
+[loop] stack_flush/DepthPro tol=0.1: stable=False max_dz=209.9mm corr=3
+[loop] stack_flush/DepthPro tol=0.2: stable=False max_dz=314.7mm corr=3
+[loop] stack_flush/DepthPro tol=0.4: stable=False max_dz=314.7mm corr=3
+[loop] stack_flush/Marigold tol=0.02: stable=False max_dz=15458.1mm corr=3
+[loop] stack_flush/Marigold tol=0.05: stable=False max_dz=20445.7mm corr=10
+[loop] stack_flush/Marigold tol=0.1: stable=False max_dz=20445.7mm corr=11
+[loop] stack_flush/Marigold tol=0.2: stable=False max_dz=20445.7mm corr=8
+[loop] stack_flush/Marigold tol=0.4: stable=False max_dz=2450.0mm corr=23
+[loop] stack_flush/MoGe tol=0.02: stable=False max_dz=763.7mm corr=2
+[loop] stack_flush/MoGe tol=0.05: stable=False max_dz=762.8mm corr=40
+[loop] stack_flush/MoGe tol=0.1: stable=False max_dz=542.2mm corr=3
+[loop] stack_flush/MoGe tol=0.2: stable=False max_dz=542.2mm corr=3
+[loop] stack_flush/MoGe tol=0.4: stable=False max_dz=542.2mm corr=3
+[loop] car_geometry/DA2_Metric tol=0.02: stable=False max_dz=400.3mm corr=1
+[loop] car_geometry/DA2_Metric tol=0.1: stable=False max_dz=1731.2mm corr=5
+[loop] car_geometry/DA2_Metric tol=0.2: stable=False max_dz=20445.7mm corr=21
+[loop] car_geometry/DA2_Metric tol=0.4: stable=True max_dz=0.1mm corr=11
+[loop] car_geometry/DepthPro tol=0.02: stable=False max_dz=562.2mm corr=1
+[loop] car_geometry/DepthPro tol=0.05: stable=False max_dz=442.3mm corr=12
+[loop] car_geometry/DepthPro tol=0.1: stable=False max_dz=295.1mm corr=26
+[loop] car_geometry/DepthPro tol=0.2: stable=False max_dz=825.7mm corr=64
+[loop] car_geometry/DepthPro tol=0.4: stable=False max_dz=208.1mm corr=13
+[loop] car_geometry/Marigold tol=0.02: stable=False max_dz=20990.3mm corr=5
+[loop] car_geometry/Marigold tol=0.05: stable=False max_dz=20424.7mm corr=52
+[loop] car_geometry/Marigold tol=0.1: stable=False max_dz=132.3mm corr=32
+[loop] car_geometry/Marigold tol=0.2: stable=False max_dz=7321.7mm corr=57
+[loop] car_geometry/Marigold tol=0.4: stable=False max_dz=6538.9mm corr=43
+[loop] car_geometry/MoGe tol=0.02: stable=False max_dz=2424.0mm corr=2
+[loop] car_geometry/MoGe tol=0.05: stable=False max_dz=2452.3mm corr=32
+[loop] car_geometry/MoGe tol=0.1: stable=False max_dz=7979.4mm corr=57
+[loop] car_geometry/MoGe tol=0.2: stable=False max_dz=1430.6mm corr=59
+[loop] car_geometry/MoGe tol=0.4: stable=False max_dz=814.0mm corr=48
+[loop] room_scale/DA2_Metric tol=0.02: stable=False max_dz=71.2mm corr=0
+[loop] room_scale/DA2_Metric tol=0.05: stable=False max_dz=71.3mm corr=1
+[loop] room_scale/DA2_Metric tol=0.1: stable=True max_dz=0.0mm corr=3
+[loop] room_scale/DepthPro tol=0.02: stable=False max_dz=496.4mm corr=0
+[loop] room_scale/DepthPro tol=0.05: stable=False max_dz=496.4mm corr=0
+[loop] room_scale/DepthPro tol=0.1: stable=False max_dz=408.7mm corr=2
+[loop] room_scale/DepthPro tol=0.2: stable=False max_dz=544.2mm corr=1
+[loop] room_scale/DepthPro tol=0.4: stable=False max_dz=544.2mm corr=1
+[loop] room_scale/Marigold tol=0.02: stable=False max_dz=22048.8mm corr=1
+[loop] room_scale/Marigold tol=0.05: stable=False max_dz=22047.9mm corr=4
+[loop] room_scale/Marigold tol=0.1: stable=False max_dz=20445.7mm corr=6
+[loop] room_scale/Marigold tol=0.2: stable=True max_dz=0.0mm corr=6
+[loop] room_scale/MoGe tol=0.02: stable=False max_dz=163.6mm corr=0
+[loop] room_scale/MoGe tol=0.05: stable=False max_dz=163.6mm corr=0
+[loop] room_scale/MoGe tol=0.1: stable=False max_dz=163.6mm corr=0
+[loop] room_scale/MoGe tol=0.2: stable=True max_dz=0.1mm corr=41
+
+=== SUMMARY ===
+glass_mirrors: DA2_Metric: stable@0.2m | DepthPro: stable@0.05m | Marigold: stable@0.2m | MoGe: stable@0.02m
+stack_flush: DA2_Metric: FAIL | DepthPro: FAIL | Marigold: FAIL | MoGe: FAIL
+car_geometry: DA2_Metric: stable@0.4m | DepthPro: FAIL | Marigold: FAIL | MoGe: FAIL
+room_scale: DA2_Metric: stable@0.1m | DepthPro: FAIL | Marigold: stable@0.2m | MoGe: stable@0.2m

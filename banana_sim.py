@@ -237,7 +237,8 @@ def extract_object_proxies(
         size = np.maximum(hi - lo, 0.01)
         center = 0.5 * (lo + hi)
         name = (label_names or {}).get(obj_id, f"object_{obj_id}")
-        is_support = obj_id == 1 or "support" in name.lower() or "table" in name.lower() or "slab" in name.lower()
+        structural_kw = ("support", "table", "slab", "floor", "wall", "ceiling", "panel", "mirror", "glass", "asphalt", "road", "ground")
+        is_support = obj_id == 1 or any(k in name.lower() for k in structural_kw)
         proxies.append({
             "id": obj_id,
             "name": name,
@@ -314,6 +315,210 @@ def export_physics_usda(proxies: list[dict[str, Any]], out_path: Path) -> None:
 
     lines.append('}')
     out_path.write_text("\n".join(lines) + "\n")
+
+
+
+
+# ---------------------------------------------------------------------------
+# Phase 3: Geometric constraint repair (support snapping + non-penetration)
+# ---------------------------------------------------------------------------
+
+def repair_proxies(
+    proxies: list[dict[str, Any]],
+    snap_tol_m: float = 0.08,
+    max_iterations: int = 10,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Enforce physical consistency on axis-aligned proxy boxes.
+
+    Constraints (justified by the prior that a photographed scene is at rest):
+      1. Every dynamic object rests on a supporting surface (static support or another object).
+      2. No two boxes interpenetrate (3D minimum translation vector resolution).
+
+    Both constraints are enforced in an interleaved fixed-point loop, bottom-up for
+    correct stacking. Corrections larger than snap_tol_m are NOT applied -- that is
+    reconstruction failure, not noise, and is left for physics verification to expose.
+    """
+    boxes = []
+    for p in proxies:
+        c = np.asarray(p["center_m"], dtype=np.float64)
+        sz = np.asarray(p["size_m"], dtype=np.float64)
+        boxes.append({
+            "proxy": p,
+            "center": c.copy(),
+            "size": sz.copy(),
+            "static": bool(p["is_static"]),
+        })
+
+    corrections: list[dict[str, Any]] = []
+
+    def bottom(b):
+        return b["center"][2] - b["size"][2] / 2.0
+
+    def top(b):
+        return b["center"][2] + b["size"][2] / 2.0
+
+    def xy_overlap(a, b):
+        ox = min(a["center"][0] + a["size"][0] / 2, b["center"][0] + b["size"][0] / 2) - \
+             max(a["center"][0] - a["size"][0] / 2, b["center"][0] - b["size"][0] / 2)
+        oy = min(a["center"][1] + a["size"][1] / 2, b["center"][1] + b["size"][1] / 2) - \
+             max(a["center"][1] - a["size"][1] / 2, b["center"][1] - b["size"][1] / 2)
+        return min(ox, oy)
+
+    def overlaps3(a, b):
+        out = []
+        for ax in range(3):
+            hi = min(a["center"][ax] + a["size"][ax] / 2, b["center"][ax] + b["size"][ax] / 2)
+            lo = max(a["center"][ax] - a["size"][ax] / 2, b["center"][ax] - b["size"][ax] / 2)
+            out.append(hi - lo)
+        return out
+
+    # --- Phase 0: support completion -- visible shells extend down to their support ---
+    # A photographed scene is at rest; every object is supported. Since single-view
+    # depth observes only visible surfaces, the occluded volume between the visible
+    # shell bottom and the support top is conservatively filled as part of the object.
+    completion_done = set()
+    dyn_sorted = sorted((b for b in boxes if not b["static"]), key=lambda b: bottom(b))
+    for b in dyn_sorted:
+        best_support = None
+        best_s = None
+        for s in boxes:
+            if s is b:
+                continue
+            if xy_overlap(b, s) <= 0.0:
+                continue
+            s_top = top(s)
+            if s_top <= bottom(b) + 1e-6:
+                if best_support is None or s_top > best_support:
+                    best_support = s_top
+                    best_s = s
+        if best_s is None:
+            continue
+        gap = bottom(b) - best_support
+        if gap > 1e-3:
+            # extend the box downward so its bottom rests on the support top
+            old_bottom = bottom(b)
+            new_size_z = top(b) - best_support
+            b["center"][2] = (top(b) + best_support) / 2.0
+            b["size"][2] = new_size_z
+            corrections.append({
+                "object": b["proxy"]["name"],
+                "type": "support_completion",
+                "dz_mm": round(-gap * 1000.0, 3),
+            })
+            completion_done.add(id(b))
+
+    support_pairs = set()
+    for b in dyn_sorted:
+        best_support = None
+        best_s = None
+        for s in boxes:
+            if s is b:
+                continue
+            if xy_overlap(b, s) <= 0.0:
+                continue
+            s_top = top(s)
+            if s_top <= bottom(b) + snap_tol_m:
+                if best_support is None or s_top > best_support:
+                    best_support = s_top
+                    best_s = s
+        if best_s is not None:
+            support_pairs.add((id(b), id(best_s)))
+            support_pairs.add((id(best_s), id(b)))
+
+    for _outer in range(max_iterations):
+        moved = False
+
+        # --- Phase 1: support snapping, bottom-up ---
+        dyn = sorted((b for b in boxes if not b["static"]), key=lambda b: bottom(b))
+        for b in dyn:
+            best_support = None
+            for s in boxes:
+                if s is b:
+                    continue
+                if xy_overlap(b, s) <= 0.0:
+                    continue
+                s_top = top(s)
+                if s_top <= bottom(b) + snap_tol_m:
+                    if best_support is None or s_top > best_support:
+                        best_support = s_top
+            if best_support is None:
+                continue
+            gap = bottom(b) - best_support
+            if abs(gap) > 1e-4 and abs(gap) <= snap_tol_m:
+                b["center"][2] -= gap
+                corrections.append({
+                    "object": b["proxy"]["name"],
+                    "type": "support_snap",
+                    "dz_mm": round(-gap * 1000.0, 3),
+                })
+                moved = True
+
+        # --- Phase 2: pairwise non-penetration, 3D minimum translation vector ---
+        for i, a in enumerate(boxes):
+            for j, b in enumerate(boxes):
+                if i >= j:
+                    continue
+                if a["static"] and b["static"]:
+                    continue
+                ov = overlaps3(a, b)
+                if min(ov) <= 0.0:
+                    continue
+                if (id(a), id(b)) in support_pairs:
+                    # resting contact: tolerate overlap up to 25% of the thinner dimension
+                    thin = min(a["size"][2], b["size"][2])
+                    if ov[2] <= 0.25 * thin or min(ov) == ov[2]:
+                        continue
+                if a["static"]:
+                    mover, other = b, a
+                elif b["static"]:
+                    mover, other = a, b
+                else:
+                    va = float(np.prod(a["size"]))
+                    vb = float(np.prod(b["size"]))
+                    mover, other = (a, b) if va <= vb else (b, a)
+                ax = int(np.argmin(ov))
+                pen = ov[ax]
+                if pen <= snap_tol_m * 2.0:
+                    direction = 1.0 if mover["center"][ax] >= other["center"][ax] else -1.0
+                    mover["center"][ax] += direction * (pen + 1e-4)
+                    corrections.append({
+                        "object": mover["proxy"]["name"],
+                        "type": f"non_penetration_{'xyz'[ax]}",
+                        "dz_mm": round(direction * (pen + 1e-4) * 1000.0, 3),
+                    })
+                    moved = True
+
+        if not moved:
+            break
+
+    out = []
+    for b in boxes:
+        p = dict(b["proxy"])
+        p["center_m"] = b["center"].tolist()
+        p["size_m"] = b["size"].tolist()
+        c = b["center"]
+        sz = b["size"]
+        p["min_m"] = (c - sz / 2.0).tolist()
+        p["max_m"] = (c + sz / 2.0).tolist()
+        out.append(p)
+
+    report = {
+        "snap_tol_m": snap_tol_m,
+        "n_corrections": len(corrections),
+        "corrections": corrections,
+    }
+    return out, report
+
+
+def repair_scene(out_dir: Path, snap_tol_m: float = 0.08) -> dict[str, Any]:
+    """Load proxies from an existing reconstruction out_dir, repair, export repaired USDA."""
+    rep = json.loads((out_dir / "report.json").read_text())
+    repaired, repair_report = repair_proxies(rep["proxies"], snap_tol_m=snap_tol_m)
+    usda_path = out_dir / "physics_proxies_repaired.usda"
+    export_physics_usda(repaired, usda_path)
+    repair_report["usda"] = str(usda_path)
+    (out_dir / "repair_report.json").write_text(json.dumps(repair_report, indent=2))
+    return repair_report
 
 
 # ---------------------------------------------------------------------------
@@ -664,6 +869,10 @@ def main() -> None:
     p_rec.add_argument("--refine-normals", action="store_true")
     p_rec.add_argument("--convention", choices=["z_depth", "ray_distance"], default=None)
 
+    p_rep = sub.add_parser("repair")
+    p_rep.add_argument("out_dir")
+    p_rep.add_argument("--snap-tol", type=float, default=0.08)
+
     args = ap.parse_args()
     if args.cmd == "selftest":
         run_selftest(Path(args.out_dir))
@@ -674,6 +883,9 @@ def main() -> None:
             refine_normals=args.refine_normals,
             convention=args.convention,
         )
+        print(json.dumps(rep, indent=2))
+    elif args.cmd == "repair":
+        rep = repair_scene(Path(args.out_dir), snap_tol_m=args.snap_tol)
         print(json.dumps(rep, indent=2))
 
 

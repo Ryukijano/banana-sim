@@ -1,0 +1,122 @@
+{
+  "snap_tol_m": 0.4,
+  "n_corrections": 23,
+  "corrections": [
+    {
+      "object": "stack_bottom_red",
+      "type": "support_snap",
+      "dz_mm": 256.105
+    },
+    {
+      "object": "stack_middle_green_flush",
+      "type": "support_snap",
+      "dz_mm": 210.037
+    },
+    {
+      "object": "stack_top_blue_flush",
+      "type": "support_snap",
+      "dz_mm": 273.901
+    },
+    {
+      "object": "stack_bottom_red",
+      "type": "non_penetration_x",
+      "dz_mm": 57.766
+    },
+    {
+      "object": "stack_bottom_red",
+      "type": "support_snap",
+      "dz_mm": -26.32
+    },
+    {
+      "object": "stack_middle_green_flush",
+      "type": "support_snap",
+      "dz_mm": 273.901
+    },
+    {
+      "object": "stack_top_blue_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_middle_green_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_top_blue_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_middle_green_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_top_blue_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_middle_green_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_top_blue_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_middle_green_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_top_blue_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_middle_green_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_top_blue_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_middle_green_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_top_blue_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_middle_green_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_top_blue_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_middle_green_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    },
+    {
+      "object": "stack_top_blue_flush",
+      "type": "support_snap",
+      "dz_mm": 268.719
+    }
+  ],
+  "usda": "benchmark/stack_flush/phys_out_Marigold/physics_proxies_repaired.usda"
+}

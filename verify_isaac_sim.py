@@ -58,11 +58,20 @@ timeline.stop()
 xform_cache.Clear()
 final_pos = {str(p.GetPath()): get_pos(p, xform_cache) for p in rigid_prims + static_prims}
 
+# Support-relative floor test: rigid bodies must not end up below the lowest
+# static collider's bottom minus a generous margin (scale-agnostic).
+static_bottoms = []
+for p in static_prims:
+    path = str(p.GetPath())
+    static_bottoms.append(final_pos[path][2] - 0.5)  # center z minus generous half-height margin
+floor_z = min(static_bottoms) - 0.5 if static_bottoms else -1e9
+
 results = {
     "usda": str(usda_path),
     "n_static_colliders": len(static_prims),
     "n_rigid_bodies": len(rigid_prims),
     "steps": 120,
+    "floor_reference_z": round(floor_z, 4),
     "objects": {},
     "all_stable": True,
 }
@@ -72,7 +81,7 @@ for p in rigid_prims + static_prims:
     p0 = init_pos[path]
     p1 = final_pos[path]
     dz_mm = (p1[2] - p0[2]) * 1000.0
-    fell_through = p1[2] < -0.10
+    fell_through = p.HasAPI(UsdPhysics.RigidBodyAPI) and p1[2] < floor_z
     stable = (not fell_through) and (abs(dz_mm) < 25.0)
     if not stable:
         results["all_stable"] = False

@@ -1,0 +1,79 @@
+{
+  "glass_mirrors": {
+    "attempts": [
+      {
+        "tol": 0.02,
+        "all_stable": true,
+        "max_dz_mm": 0.0,
+        "n_corr": 1
+      }
+    ],
+    "repaired_at_tol": 0.02,
+    "final_stable": true
+  },
+  "stack_flush": {
+    "attempts": [
+      {
+        "tol": 0.02,
+        "all_stable": false,
+        "max_dz_mm": 154.0,
+        "n_corr": 3
+      },
+      {
+        "tol": 0.05,
+        "all_stable": false,
+        "max_dz_mm": 154.0,
+        "n_corr": 3
+      },
+      {
+        "tol": 0.1,
+        "all_stable": false,
+        "max_dz_mm": 154.0,
+        "n_corr": 3
+      },
+      {
+        "tol": 0.2,
+        "all_stable": false,
+        "max_dz_mm": 9576.2,
+        "n_corr": 33
+      },
+      {
+        "tol": 0.4,
+        "all_stable": false,
+        "max_dz_mm": 20445.7,
+        "n_corr": 33
+      }
+    ],
+    "final_stable": false
+  },
+  "car_geometry": {
+    "attempts": [
+      {
+        "tol": 0.02,
+        "all_stable": false,
+        "max_dz_mm": 152.3,
+        "n_corr": 6
+      },
+      {
+        "tol": 0.05,
+        "all_stable": true,
+        "max_dz_mm": 0.0,
+        "n_corr": 7
+      }
+    ],
+    "repaired_at_tol": 0.05,
+    "final_stable": true
+  },
+  "room_scale": {
+    "attempts": [
+      {
+        "tol": 0.02,
+        "all_stable": true,
+        "max_dz_mm": 0.0,
+        "n_corr": 2
+      }
+    ],
+    "repaired_at_tol": 0.02,
+    "final_stable": true
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "snap_tol_m": 0.4,
+  "n_corrections": 11,
+  "corrections": [
+    {
+      "object": "car_wheel_front",
+      "type": "support_snap",
+      "dz_mm": 282.417
+    },
+    {
+      "object": "car_wheel_rear",
+      "type": "support_snap",
+      "dz_mm": 280.119
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": 235.924
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_snap",
+      "dz_mm": -21.355
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "support_snap",
+      "dz_mm": 290.335
+    },
+    {
+      "object": "car_windshield",
+      "type": "non_penetration_z",
+      "dz_mm": 421.78
+    },
+    {
+      "object": "car_wheel_front",
+      "type": "non_penetration_y",
+      "dz_mm": -98.974
+    },
+    {
+      "object": "car_wheel_rear",
+      "type": "non_penetration_y",
+      "dz_mm": -148.317
+    },
+    {
+      "object": "car_windshield",
+      "type": "non_penetration_z",
+      "dz_mm": 384.916
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "support_snap",
+      "dz_mm": -25.694
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_snap",
+      "dz_mm": -0.2
+    }
+  ],
+  "usda": "benchmark/car_geometry/phys_out_DA2_Metric/physics_proxies_repaired.usda"
+}

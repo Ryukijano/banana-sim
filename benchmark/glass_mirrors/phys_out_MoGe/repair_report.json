@@ -1,0 +1,12 @@
+{
+  "snap_tol_m": 0.02,
+  "n_corrections": 1,
+  "corrections": [
+    {
+      "object": "red_opaque_block",
+      "type": "non_penetration_z",
+      "dz_mm": 22.416
+    }
+  ],
+  "usda": "benchmark/glass_mirrors/phys_out_MoGe/physics_proxies_repaired.usda"
+}

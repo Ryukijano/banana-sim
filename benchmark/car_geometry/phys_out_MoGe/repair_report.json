@@ -1,0 +1,247 @@
+{
+  "snap_tol_m": 0.4,
+  "n_corrections": 48,
+  "corrections": [
+    {
+      "object": "car_wheel_front",
+      "type": "support_snap",
+      "dz_mm": 124.544
+    },
+    {
+      "object": "car_wheel_rear",
+      "type": "support_snap",
+      "dz_mm": 114.38
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": 309.102
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "support_snap",
+      "dz_mm": 329.684
+    },
+    {
+      "object": "car_windshield",
+      "type": "non_penetration_z",
+      "dz_mm": 164.971
+    },
+    {
+      "object": "car_body_teal",
+      "type": "non_penetration_z",
+      "dz_mm": 329.021
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "non_penetration_z",
+      "dz_mm": 100.157
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": 99.957
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "support_snap",
+      "dz_mm": 328.821
+    },
+    {
+      "object": "car_windshield",
+      "type": "non_penetration_z",
+      "dz_mm": 164.971
+    },
+    {
+      "object": "car_body_teal",
+      "type": "non_penetration_z",
+      "dz_mm": 165.071
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_snap",
+      "dz_mm": 280.271
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": 280.171
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "support_snap",
+      "dz_mm": 116.322
+    },
+    {
+      "object": "car_windshield",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "non_penetration_z",
+      "dz_mm": -318.253
+    },
+    {
+      "object": "car_body_teal",
+      "type": "non_penetration_z",
+      "dz_mm": 0.2
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "non_penetration_z",
+      "dz_mm": 318.253
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "support_snap",
+      "dz_mm": 329.121
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": -0.2
+    },
+    {
+      "object": "car_windshield",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "car_body_teal",
+      "type": "non_penetration_z",
+      "dz_mm": 0.2
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": -0.2
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "support_snap",
+      "dz_mm": -0.2
+    },
+    {
+      "object": "car_windshield",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "car_body_teal",
+      "type": "non_penetration_z",
+      "dz_mm": 0.2
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": -0.2
+    },
+    {
+      "object": "car_windshield",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "car_body_teal",
+      "type": "non_penetration_z",
+      "dz_mm": 0.2
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": -0.2
+    },
+    {
+      "object": "car_windshield",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "car_body_teal",
+      "type": "non_penetration_z",
+      "dz_mm": 0.2
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": -0.2
+    },
+    {
+      "object": "car_windshield",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "car_body_teal",
+      "type": "non_penetration_z",
+      "dz_mm": 0.2
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": -0.2
+    },
+    {
+      "object": "car_windshield",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "car_body_teal",
+      "type": "non_penetration_z",
+      "dz_mm": 0.2
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "car_body_teal",
+      "type": "support_snap",
+      "dz_mm": -0.2
+    },
+    {
+      "object": "car_windshield",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "car_body_teal",
+      "type": "non_penetration_z",
+      "dz_mm": 0.2
+    }
+  ],
+  "usda": "benchmark/car_geometry/phys_out_MoGe/physics_proxies_repaired.usda"
+}

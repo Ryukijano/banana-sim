@@ -1,0 +1,17 @@
+{
+  "snap_tol_m": 0.08,
+  "n_corrections": 2,
+  "corrections": [
+    {
+      "object": "orange_rectangular_block",
+      "type": "support_snap",
+      "dz_mm": -1.862
+    },
+    {
+      "object": "blue_rectangular_block",
+      "type": "support_snap",
+      "dz_mm": -3.504
+    }
+  ],
+  "usda": "demo/physics_proxies_repaired.usda"
+}

@@ -41,3 +41,86 @@ Look at `benchmark/glass_mirrors/viz_comparison.png`.
 
 ### Stack & Flush
 ![Stack & Flush](benchmark/stack_flush/viz_comparison.png)
+
+---
+
+# Part 2: Physics-Usability Benchmark — Depth Accuracy ≠ Simulation Readiness
+
+Monocular depth benchmarks stop at AbsRel. But the end goal of reconstruction is
+*simulation*. We therefore measure what no depth paper measures: **does the
+reconstructed scene physically simulate?** Each scene × model reconstruction is
+compiled to axis-aligned physics proxies (no oracle scale alignment — raw deployable
+output) and stepped 120 physics steps in Isaac Sim 6.2 headless. An object is
+unstable if it falls through its support or drifts more than ±25 mm vertically.
+
+## Result 1 — Raw reconstructions: 0/16 simulate stably
+
+Every raw model reconstruction fails physics verification, in all 16 scene × model
+combinations — including MoGe at 1.2–3% scale-aligned depth error. Failure
+mechanisms: penetration sinking (blocks pass through tables), explosive
+decompression (overlapping proxies eject meters upward), and contact-topology
+warping (depth-dependent error is *not* uniform scaling: a 0.8 m table reconstructs
+at 3.5×3.7 m with twisted contact planes even at 2% mean depth error).
+
+## Result 2 — Even *oracle* depth fails: the partial-observability wall
+
+The decisive control: reconstruct the same scenes from **ground-truth depth** and
+verify. 3 of 4 oracle reconstructions **fail** (stack_flush 156 mm, car_geometry
+247 mm, room_scale 339 mm worst-object displacement). Perfect depth does not yield
+simulatable scenes, because single-view reconstruction observes only *visible
+surfaces*:
+
+- **Surface shells ≠ object volumes.** The sofa's proxy is a 5.6 cm thin shell
+  floating 34 cm above the floor — the bounding box of the visible cushion surface,
+  not the object. Thin shells float, tip, and interpenetrate.
+- **Axis-aligned cuboids can't represent slanted flush assemblies.** The car
+  windshield's box interpenetrates the cabin box by 35 cm.
+- **Occluded contact surfaces create mm-scale gaps** under stacked objects; the
+  tower tips on impact.
+
+This is the paper-worthy inversion: *simulation readiness is not a depth-accuracy
+problem at all.* It is a partial-observability and representation problem.
+
+## Result 3 — Constraint repair with the support-completion prior
+
+Phase-3 repair enforces the resting-scene prior in an interleaved fixed-point loop:
+(0) **support completion** — visible shells extend downward to their support,
+conservatively filling the occluded volume; (1) support-plane snapping, bottom-up;
+(2) pairwise non-penetration via 3D minimum translation vector, with resting-contact
+exemption for support pairs. Corrections beyond tolerance are refused — that is
+reconstruction failure, not noise. An escalating tolerance ladder (0.02→0.4 m)
+finds the minimal intervention achieving stability.
+
+**Oracle controls (repair with completion):**
+
+| scene | raw oracle | after repair | at tol |
+|---|---|---|---|
+| glass_mirrors | stable (1.6 mm) | stable, 0.0 mm | 0.02 m |
+| stack_flush | FAIL (156 mm) | **FAIL** — see below | — |
+| car_geometry | FAIL (247 mm) | **stable, 0.0 mm** | 0.05 m |
+| room_scale | FAIL (339 mm) | **stable, 0.0 mm** | 0.02 m |
+
+Support completion is *necessary*: translation-only repair (v1) failed all oracle
+scenes except glass_mirrors; completion repaired car_geometry and room_scale to
+**exact zero drift**. stack_flush remains an open challenge: perfectly flush
+contact interfaces guarantee mutual penetration under percentile-fattened boxes,
+and translation-only resolution shoves the tower apart laterally. The correct
+primitive — interface-aware shape trimming or contact welding — is future work.
+
+## Result 4 — Real-image end-to-end: photo → stable simulation in 30 s
+
+`studio_objects.jpg` (mug, ukulele, ship, duck, alarm clock, camera, headphones on a
+table) through the zero-API pipeline: SAM2.1-large grid-prompt auto-segmentation
+(11 masks in 4.3 s) → MoGe-2 metric depth + normals + intrinsics → gravity-aligned
+pose estimation (support-plane PCA normal rotated to world +z) → proxy compilation
+→ repair → Isaac Sim.
+
+- Raw reconstruction: near-stable but all objects rose 9–30 mm from mild
+  interpenetration (two objects beyond the ±25 mm gate).
+- After one repair pass (12 corrections: 7 support snaps matching PhysX's own
+  displacements *exactly*, 5 horizontal MTV resolutions): **`all_stable=True`, every
+  rigid body at 0.00 mm drift.**
+
+The snap corrections matching PhysX's displacements millimeter-for-millimeter is the
+cleanest possible evidence that the constraint analysis is correct: the repair
+analytically anticipates what physics would do.

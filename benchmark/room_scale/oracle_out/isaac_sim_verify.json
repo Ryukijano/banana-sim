@@ -1,0 +1,100 @@
+{
+  "usda": "/home/aimsgroupuol/AIMSgeneral/Gyanateet/banana_sim/benchmark/room_scale/oracle_out/physics_proxies_repaired.usda",
+  "n_static_colliders": 4,
+  "n_rigid_bodies": 2,
+  "steps": 120,
+  "floor_reference_z": -1.0,
+  "objects": {
+    "/World/Obj_6_sofa_base": {
+      "is_rigid": true,
+      "init_pos_m": [
+        2.04576,
+        1.14097,
+        0.2025
+      ],
+      "final_pos_m": [
+        1.951,
+        1.13885,
+        0.2025
+      ],
+      "dz_mm": -0.0,
+      "stable": true
+    },
+    "/World/Obj_7_sofa_back": {
+      "is_rigid": true,
+      "init_pos_m": [
+        2.19798,
+        1.1497,
+        0.4525
+      ],
+      "final_pos_m": [
+        2.21055,
+        1.14978,
+        0.4525
+      ],
+      "dz_mm": -0.0,
+      "stable": true
+    },
+    "/World/Obj_1_wood_floor": {
+      "is_rigid": false,
+      "init_pos_m": [
+        0.41532,
+        0.392,
+        0.0
+      ],
+      "final_pos_m": [
+        0.41532,
+        0.392,
+        0.0
+      ],
+      "dz_mm": 0.0,
+      "stable": true
+    },
+    "/World/Obj_2_back_wall": {
+      "is_rigid": false,
+      "init_pos_m": [
+        0.55182,
+        2.95,
+        1.40108
+      ],
+      "final_pos_m": [
+        0.55182,
+        2.95,
+        1.40108
+      ],
+      "dz_mm": 0.0,
+      "stable": true
+    },
+    "/World/Obj_4_ceiling": {
+      "is_rigid": false,
+      "init_pos_m": [
+        0.63605,
+        0.61524,
+        2.8
+      ],
+      "final_pos_m": [
+        0.63605,
+        0.61524,
+        2.8
+      ],
+      "dz_mm": 0.0,
+      "stable": true
+    },
+    "/World/Obj_5_dining_table": {
+      "is_rigid": false,
+      "init_pos_m": [
+        -0.00283,
+        -0.00283,
+        0.37603
+      ],
+      "final_pos_m": [
+        -0.00283,
+        -0.00283,
+        0.37603
+      ],
+      "dz_mm": 0.0,
+      "stable": true
+    }
+  },
+  "all_stable": true
+}

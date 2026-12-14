@@ -1,0 +1,26 @@
+{
+  "glass_mirrors": {
+    "DA2_Metric": "benchmark/glass_mirrors/phys_out_DA2_Metric/physics_proxies.usda",
+    "DepthPro": "benchmark/glass_mirrors/phys_out_DepthPro/physics_proxies.usda",
+    "Marigold": "benchmark/glass_mirrors/phys_out_Marigold/physics_proxies.usda",
+    "MoGe": "benchmark/glass_mirrors/phys_out_MoGe/physics_proxies.usda"
+  },
+  "stack_flush": {
+    "DA2_Metric": "benchmark/stack_flush/phys_out_DA2_Metric/physics_proxies.usda",
+    "DepthPro": "benchmark/stack_flush/phys_out_DepthPro/physics_proxies.usda",
+    "Marigold": "benchmark/stack_flush/phys_out_Marigold/physics_proxies.usda",
+    "MoGe": "benchmark/stack_flush/phys_out_MoGe/physics_proxies.usda"
+  },
+  "car_geometry": {
+    "DA2_Metric": "benchmark/car_geometry/phys_out_DA2_Metric/physics_proxies.usda",
+    "DepthPro": "benchmark/car_geometry/phys_out_DepthPro/physics_proxies.usda",
+    "Marigold": "benchmark/car_geometry/phys_out_Marigold/physics_proxies.usda",
+    "MoGe": "benchmark/car_geometry/phys_out_MoGe/physics_proxies.usda"
+  },
+  "room_scale": {
+    "DA2_Metric": "benchmark/room_scale/phys_out_DA2_Metric/physics_proxies.usda",
+    "DepthPro": "benchmark/room_scale/phys_out_DepthPro/physics_proxies.usda",
+    "Marigold": "benchmark/room_scale/phys_out_Marigold/physics_proxies.usda",
+    "MoGe": "benchmark/room_scale/phys_out_MoGe/physics_proxies.usda"
+  }
+}

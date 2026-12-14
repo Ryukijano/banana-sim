@@ -1,0 +1,42 @@
+{
+  "snap_tol_m": 0.05,
+  "n_corrections": 7,
+  "corrections": [
+    {
+      "object": "car_body_teal",
+      "type": "support_completion",
+      "dz_mm": -196.633
+    },
+    {
+      "object": "car_windshield",
+      "type": "support_completion",
+      "dz_mm": -50.77
+    },
+    {
+      "object": "car_wheel_front",
+      "type": "support_snap",
+      "dz_mm": 3.974
+    },
+    {
+      "object": "car_wheel_rear",
+      "type": "support_snap",
+      "dz_mm": 3.405
+    },
+    {
+      "object": "car_cabin_teal",
+      "type": "support_snap",
+      "dz_mm": -0.557
+    },
+    {
+      "object": "car_wheel_front",
+      "type": "non_penetration_y",
+      "dz_mm": -44.5
+    },
+    {
+      "object": "car_wheel_rear",
+      "type": "non_penetration_y",
+      "dz_mm": -39.611
+    }
+  ],
+  "usda": "benchmark/car_geometry/oracle_out/physics_proxies_repaired.usda"
+}

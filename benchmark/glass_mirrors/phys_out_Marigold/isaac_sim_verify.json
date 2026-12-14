@@ -1,0 +1,85 @@
+{
+  "usda": "/home/aimsgroupuol/AIMSgeneral/Gyanateet/banana_sim/benchmark/glass_mirrors/phys_out_Marigold/physics_proxies_repaired.usda",
+  "n_static_colliders": 4,
+  "n_rigid_bodies": 1,
+  "steps": 120,
+  "floor_reference_z": -0.6835,
+  "objects": {
+    "/World/Obj_2_red_opaque_block": {
+      "is_rigid": true,
+      "init_pos_m": [
+        0.02904,
+        -0.67192,
+        0.60618
+      ],
+      "final_pos_m": [
+        0.02904,
+        -0.67191,
+        0.60618
+      ],
+      "dz_mm": 0.0,
+      "stable": true
+    },
+    "/World/Obj_1_white_tabletop": {
+      "is_rigid": false,
+      "init_pos_m": [
+        0.02403,
+        -0.37527,
+        0.32976
+      ],
+      "final_pos_m": [
+        0.02403,
+        -0.37527,
+        0.32976
+      ],
+      "dz_mm": 0.0,
+      "stable": true
+    },
+    "/World/Obj_3_vertical_mirror_panel": {
+      "is_rigid": false,
+      "init_pos_m": [
+        0.23273,
+        -0.40857,
+        0.31649
+      ],
+      "final_pos_m": [
+        0.23273,
+        -0.40857,
+        0.31649
+      ],
+      "dz_mm": 0.0,
+      "stable": true
+    },
+    "/World/Obj_4_transparent_glass_pane": {
+      "is_rigid": false,
+      "init_pos_m": [
+        -0.18461,
+        -0.33657,
+        0.35589
+      ],
+      "final_pos_m": [
+        -0.18461,
+        -0.33657,
+        0.35589
+      ],
+      "dz_mm": 0.0,
+      "stable": true
+    },
+    "/World/Obj_5_green_block_behind_glass": {
+      "is_rigid": false,
+      "init_pos_m": [
+        -0.1262,
+        -0.57961,
+        0.38968
+      ],
+      "final_pos_m": [
+        -0.1262,
+        -0.57961,
+        0.38968
+      ],
+      "dz_mm": 0.0,
+      "stable": true
+    }
+  },
+  "all_stable": true
+}

@@ -1,0 +1,12 @@
+{
+  "snap_tol_m": 0.02,
+  "n_corrections": 1,
+  "corrections": [
+    {
+      "object": "red_opaque_block",
+      "type": "support_completion",
+      "dz_mm": -1.562
+    }
+  ],
+  "usda": "benchmark/glass_mirrors/oracle_out/physics_proxies_repaired.usda"
+}

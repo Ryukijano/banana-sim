@@ -1,0 +1,17 @@
+{
+  "snap_tol_m": 0.02,
+  "n_corrections": 2,
+  "corrections": [
+    {
+      "object": "sofa_back",
+      "type": "support_completion",
+      "dz_mm": -321.702
+    },
+    {
+      "object": "sofa_base",
+      "type": "support_completion",
+      "dz_mm": -339.17
+    }
+  ],
+  "usda": "benchmark/room_scale/oracle_out/physics_proxies_repaired.usda"
+}

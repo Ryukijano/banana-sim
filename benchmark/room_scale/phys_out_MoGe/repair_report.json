@@ -1,0 +1,212 @@
+{
+  "snap_tol_m": 0.2,
+  "n_corrections": 41,
+  "corrections": [
+    {
+      "object": "sofa_base",
+      "type": "support_snap",
+      "dz_mm": -154.455
+    },
+    {
+      "object": "sofa_back",
+      "type": "support_snap",
+      "dz_mm": -163.562
+    },
+    {
+      "object": "sofa_base",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "non_penetration_x",
+      "dz_mm": 242.539
+    },
+    {
+      "object": "sofa_base",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "support_snap",
+      "dz_mm": -0.1
+    },
+    {
+      "object": "sofa_base",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    },
+    {
+      "object": "sofa_back",
+      "type": "non_penetration_z",
+      "dz_mm": 0.1
+    }
+  ],
+  "usda": "benchmark/room_scale/phys_out_MoGe/physics_proxies_repaired.usda"
+}
