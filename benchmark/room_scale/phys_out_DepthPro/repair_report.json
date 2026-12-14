@@ -1,11 +1,16 @@
 {
-  "snap_tol_m": 0.4,
-  "n_corrections": 1,
+  "snap_tol_m": 0.02,
+  "n_corrections": 2,
   "corrections": [
     {
       "object": "sofa_back",
-      "type": "support_snap",
-      "dz_mm": 171.573
+      "type": "support_completion",
+      "dz_mm": -492.385
+    },
+    {
+      "object": "sofa_base",
+      "type": "support_completion",
+      "dz_mm": -496.366
     }
   ],
   "usda": "benchmark/room_scale/phys_out_DepthPro/physics_proxies_repaired.usda"

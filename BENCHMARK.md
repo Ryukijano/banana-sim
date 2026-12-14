@@ -124,3 +124,43 @@ pose estimation (support-plane PCA normal rotated to world +z) → proxy compila
 The snap corrections matching PhysX's displacements millimeter-for-millimeter is the
 cleanest possible evidence that the constraint analysis is correct: the repair
 analytically anticipates what physics would do.
+
+## Result 5 — The model matrix stratifies failure causes
+
+Repair-with-completion outcomes across all 16 scene × model combinations
+(first tolerance achieving `all_stable` over 120 Isaac Sim steps; — = never stable):
+
+| scene | DA2-Metric | DepthPro | Marigold | MoGe | oracle control |
+|---|---|---|---|---|---|
+| glass_mirrors | 0.2 m | 0.05 m | 0.2 m | **0.02 m** | 0.02 m |
+| stack_flush | — | — | — | — | **— (oracle also fails)** |
+| car_geometry | — | — | — | — | **0.05 m (oracle succeeds!)** |
+| room_scale | 0.4 m | **0.02 m** | 0.2 m | **0.02 m** | 0.02 m |
+
+Read the columns against the oracle control and the failures decompose cleanly:
+
+- **glass_mirrors / room_scale — repairable regime.** 8/8 model combinations reach
+  stability; MoGe needs only 0.02–0.05 m of correction tolerance, consistent with
+  its superior geometry. Diffusion-depth Marigold is repairable too — but only at
+  0.2 m tolerance, i.e. by accepting large geometric distortion. Stability is
+  achievable; the tolerance required *is* the fidelity cost, and it tracks depth
+  quality.
+- **car_geometry — depth-model-limited.** The oracle repairs to exact zero drift,
+  but no model does: multi-scale metric distortion across the assembly exceeds
+  what translation can undo. This isolates pure depth-model error as the binding
+  constraint.
+- **stack_flush — representation-limited.** Even the oracle fails: perfectly flush
+  contact interfaces guarantee penetration once surfaces are fattened into
+  percentile boxes, and horizontal MTV resolution scatters the tower. This failure
+  is not fixable by better depth at all — it needs interface-aware shape trimming,
+  contact welding, or non-cuboid proxies.
+
+That stratification is the benchmark's actual contribution: three distinct,
+independently measurable failure causes — depth error, partial observability, and
+proxy representation — which no scalar depth metric can distinguish.
+
+Artifacts: `benchmark/repair_loop_results.json` (v4, completion repair),
+`repair_loop_results_v1_translation_only.json` (ablation),
+`oracle_control.json`, `oracle_repair_control.json`, per-scene
+`phys_out_*/isaac_sim_verify.json`, `real_test/` is gitignored (large) but
+regenerable via `run_real_image_pipeline.py`.

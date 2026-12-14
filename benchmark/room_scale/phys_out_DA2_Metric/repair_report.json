@@ -1,21 +1,31 @@
 {
-  "snap_tol_m": 0.1,
-  "n_corrections": 3,
+  "snap_tol_m": 0.4,
+  "n_corrections": 5,
   "corrections": [
     {
       "object": "sofa_base",
-      "type": "support_snap",
+      "type": "support_completion",
       "dz_mm": -71.179
     },
     {
       "object": "sofa_back",
-      "type": "support_snap",
-      "dz_mm": 20.598
+      "type": "support_completion",
+      "dz_mm": -590.272
+    },
+    {
+      "object": "sofa_base",
+      "type": "non_penetration_y",
+      "dz_mm": -280.74
     },
     {
       "object": "sofa_base",
       "type": "non_penetration_x",
       "dz_mm": 168.659
+    },
+    {
+      "object": "sofa_back",
+      "type": "non_penetration_z",
+      "dz_mm": 682.149
     }
   ],
   "usda": "benchmark/room_scale/phys_out_DA2_Metric/physics_proxies_repaired.usda"

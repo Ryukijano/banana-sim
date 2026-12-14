@@ -42,8 +42,8 @@ def Xform "World"
     {
         double size = 1.0
         color3f[] primvars:displayColor = [(0.920, 0.480, 0.140)]
-        double3 xformOp:translate = (0.528674, -0.902709, 2.208170)
-        float3 xformOp:scale = (0.806517, 0.660599, 0.318153)
+        double3 xformOp:translate = (0.528674, -1.487449, 0.863523)
+        float3 xformOp:scale = (0.806517, 0.660599, 0.599838)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         float physics:mass = 101.7042
     }
@@ -78,7 +78,7 @@ def Xform "World"
     {
         double size = 1.0
         color3f[] primvars:displayColor = [(0.650, 0.450, 0.280)]
-        double3 xformOp:translate = (0.023288, -1.339298, 0.700813)
+        double3 xformOp:translate = (-0.036961, -1.339298, 0.700813)
         float3 xformOp:scale = (0.324551, 0.101243, 0.274618)
         uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         float physics:mass = 5.4141

@@ -1,15 +1,21 @@
-# X/Twitter Thread Draft
+# X/Twitter Thread — BananaSim Physics-Usability Benchmark (updated with Part 2)
 
-🚨 We benchmarked SOTA monocular depth models (Apple DepthPro, Microsoft MoGe, Marigold, Depth-Anything-V2) against exact raytraced geometry. 
-The results are wild. 🧵👇
+---
 
-1/4 We built 4 adversarial synthetic environments: true mirror reflections, transparent glass, perfectly flush object stacks, and multi-scale room/car geometry. No boring flat walls. We compared model outputs to mathematically perfect ground truth.
+🚨 We benchmarked whether SOTA monocular depth reconstruction actually *simulates*. Not AbsRel — physics. The answer inverts everything the depth literature optimizes for. 🧵👇
 
-2/4 Microsoft’s MoGe-2 is an absolute geometric monster. 🏆 It achieved sub-3% error across the board—even accurately predicting the physical surface of a mirror while it was actively reflecting another object. It relies purely on geometric priors, not texture/lighting hacks.
+**1/6** We built 4 adversarial raytraced environments — true mirror reflections, transparent glass, perfectly flush stacked objects, multi-scale room/car geometry — with mathematically exact ground truth, and compiled reconstructions into Isaac Sim physics scenes.
 
-3/4 Apple DepthPro has a secret: the HuggingFace implementation outputs inverse depth (disparity), not metric depth. Raw error was 54%. Taking 1/depth dropped it to 1.6%. You only catch critical pipeline flaws like this with controlled physical benchmarks.
+**2/6** First, depth accuracy: Microsoft's MoGe-2 is a geometric monster 🏆 — sub-3% scale-aligned error even on mirrors and glass. Diffusion-based Marigold collapses (30-50% error): it hallucinates depth from lighting/texture, so flat-shaded geometry breaks it. Apple's DepthPro-HF secretly outputs inverse depth — raw error 54%, inverted 1.6%. You only catch that with controlled ground truth.
 
-4/4 Diffusion-based depth (Marigold) completely collapses on clean geometry (30-50% error). It relies entirely on real-world lighting/texture to hallucinate depth. Give it a flat-shaded polygon or a true mirror and it breaks. Don't use diffusion models for sim-to-real reconstruction.
+**3/6** Then the physics: **0 of 16 raw reconstructions simulate stably.** Even MoGe at 1.2% depth error. Blocks sink through tables, overlapping proxies explode meters upward, contact planes warp. Depth accuracy ≠ simulation readiness.
 
-The exact raytraced scenes, `.npy` depth maps, and evaluation code are fully open-source.
+**4/6** The killer control: reconstructing from *perfect oracle depth* also fails in 3 of 4 scenes. Why? Single-view reconstruction only sees visible surfaces. The sofa's proxy is a 5.6cm paper-thin shell floating 34cm above the floor — the bounding box of the visible cushion, not the object. Simulation readiness is not a depth problem at all. It's a partial-observability problem.
+
+**5/6** The fix is physics priors, not better depth: scenes are photographed at rest, so every object extends down to its support. Support completion + snapping + non-penetration repair brings oracle scenes to exact 0.0mm stability. On a real photo (SAM2 + MoGe, no API), the repaired scene simulates with every object at 0.00mm drift — and the corrections match PhysX's own displacements millimeter-for-millimeter.
+
+**6/6** Open challenge: perfectly flush-stacked objects resist repair even with oracle depth — fattened boxes guarantee penetration at flush interfaces, and translations shove the tower apart. Interface-aware trimming or contact welding needed. Multiview or it didn't happen.
+
+Full code, scenes, depth maps, physics verification reports — all open:
 🔗 https://github.com/Ryukijano/banana-sim
+

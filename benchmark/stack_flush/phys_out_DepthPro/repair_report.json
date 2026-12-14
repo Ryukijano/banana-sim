@@ -1,7 +1,17 @@
 {
   "snap_tol_m": 0.4,
-  "n_corrections": 3,
+  "n_corrections": 6,
   "corrections": [
+    {
+      "object": "stack_middle_green_flush",
+      "type": "support_completion",
+      "dz_mm": -110.272
+    },
+    {
+      "object": "stack_top_blue_flush",
+      "type": "support_completion",
+      "dz_mm": -162.825
+    },
     {
       "object": "stack_bottom_red",
       "type": "support_snap",
@@ -10,12 +20,17 @@
     {
       "object": "stack_middle_green_flush",
       "type": "support_snap",
-      "dz_mm": 103.865
+      "dz_mm": 214.137
     },
     {
       "object": "stack_top_blue_flush",
       "type": "support_snap",
-      "dz_mm": 152.987
+      "dz_mm": 70.166
+    },
+    {
+      "object": "stack_middle_green_flush",
+      "type": "non_penetration_y",
+      "dz_mm": -162.02
     }
   ],
   "usda": "benchmark/stack_flush/phys_out_DepthPro/physics_proxies_repaired.usda"
