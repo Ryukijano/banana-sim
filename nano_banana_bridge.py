@@ -64,8 +64,8 @@ def capture(
         raise RuntimeError(f"Depth request returned no image: {depth_res.get('text')}")
     print(f"[nano_banana] Depth received in {depth_res.get('latency_s', 0):.1f}s ({depth_rgb.size})", flush=True)
     depth_rgb.save(out_dir / "depth_rgb.png")
-    scale = gp.DEPTH_PROMPT_SCALES[depth_preset]
-    depth_m, depth_meta = gp.decode_hilbert_depth(depth_rgb, target_size=(W, H), scale=scale)
+    depth_scale = gp.DEPTH_PROMPT_SCALES.get(depth_preset, 1.0)
+    depth_m, _t_curve, curve_dist = gp.decode_hilbert_depth(depth_rgb, target_size=(H, W), depth_scale=depth_scale)
     np.save(out_dir / "depth_m.npy", depth_m.astype(np.float32))
 
     # 2. Camera-space surface normals
@@ -77,7 +77,7 @@ def capture(
         raise RuntimeError(f"Normals request returned no image: {normal_res.get('text')}")
     print(f"[nano_banana] Normals received in {normal_res.get('latency_s', 0):.1f}s ({normal_rgb.size})", flush=True)
     normal_rgb.save(out_dir / "normals_rgb.png")
-    normals_c = gp.decode_surface_normals(normal_rgb, target_size=(W, H))
+    normals_c, _valid_n, _norm_meta = gp.decode_surface_normals(normal_rgb, target_size=(H, W))
     np.save(out_dir / "normals.npy", normals_c.astype(np.float32))
 
     # 3. Referring segmentation masks
@@ -91,11 +91,11 @@ def capture(
             raise RuntimeError(f"Mask {obj_id} returned no image: {seg_res.get('text')}")
         print(f"[nano_banana] Mask {obj_id} received in {seg_res.get('latency_s', 0):.1f}s", flush=True)
         seg_rgb.save(out_dir / f"mask_{obj_id}_rgb.png")
-        mask = gp.decode_binary_mask(seg_rgb, target_size=(W, H))
+        mask, _mask_instances = gp.decode_binary_mask(seg_rgb, target_size=(H, W))
         labels[mask] = obj_id
     np.save(out_dir / "labels.npy", labels)
 
-    metrics = {"model_id": model_id, "image_size": [W, H], "depth_meta": str(type(depth_meta))}
+    metrics = {"model_id": model_id, "image_size": [W, H], "depth_scale": depth_scale, "mean_curve_dist": round(float(np.nanmean(curve_dist)), 5)}
     if oracle_depth_path and oracle_depth_path.exists():
         gt = np.load(oracle_depth_path).astype(np.float64)
         valid = (gt > 0.05) & np.isfinite(depth_m) & (depth_m > 0.05)
