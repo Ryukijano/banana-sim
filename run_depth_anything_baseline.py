@@ -11,7 +11,7 @@ from PIL import Image
 import torch
 from transformers import AutoImageProcessor, AutoModelForDepthEstimation
 
-BASE = Path("/home/aimsgroupuol/AIMSgeneral/Gyanateet/banana_sim")
+BASE = Path(__file__).resolve().parent
 FIXTURE = BASE / "fixture"
 OUT = BASE / "predicted_da2"
 OUT.mkdir(parents=True, exist_ok=True)
