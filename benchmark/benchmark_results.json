@@ -1,0 +1,170 @@
+{
+  "glass_mirrors": {
+    "DA2_Metric": {
+      "raw_abs_rel": 4.3597,
+      "raw_rmse": 3.4253,
+      "raw_d1.25": 0.0,
+      "scale_factor": 0.185,
+      "aligned_abs_rel": 0.06,
+      "aligned_rmse": 0.0836,
+      "aligned_d1.25": 0.9391,
+      "inference_time_s": 2.621
+    },
+    "DepthPro": {
+      "raw_abs_rel": 1.0957,
+      "raw_rmse": 0.8722,
+      "raw_d1.25": 0.0,
+      "scale_factor": 0.477,
+      "aligned_abs_rel": 0.016,
+      "aligned_rmse": 0.0282,
+      "aligned_d1.25": 0.9992,
+      "inference_time_s": 7.485
+    },
+    "Marigold": {
+      "raw_abs_rel": 0.7004,
+      "raw_rmse": 0.5335,
+      "raw_d1.25": 0.0015,
+      "scale_factor": 3.697,
+      "aligned_abs_rel": 0.4005,
+      "aligned_rmse": 0.5064,
+      "aligned_d1.25": 0.2844,
+      "inference_time_s": 28.745
+    },
+    "MoGe": {
+      "raw_abs_rel": 2.5661,
+      "raw_rmse": 2.0486,
+      "raw_d1.25": 0.0,
+      "scale_factor": 0.281,
+      "aligned_abs_rel": 0.012,
+      "aligned_rmse": 0.0317,
+      "aligned_d1.25": 0.9982,
+      "inference_time_s": 3.12
+    }
+  },
+  "stack_flush": {
+    "DA2_Metric": {
+      "raw_abs_rel": 3.3844,
+      "raw_rmse": 3.1398,
+      "raw_d1.25": 0.0,
+      "scale_factor": 0.23,
+      "aligned_abs_rel": 0.0947,
+      "aligned_rmse": 0.1338,
+      "aligned_d1.25": 0.9234,
+      "inference_time_s": 0.716
+    },
+    "DepthPro": {
+      "raw_abs_rel": 1.2709,
+      "raw_rmse": 1.1136,
+      "raw_d1.25": 0.0,
+      "scale_factor": 0.432,
+      "aligned_abs_rel": 0.0307,
+      "aligned_rmse": 0.0283,
+      "aligned_d1.25": 1.0,
+      "inference_time_s": 7.01
+    },
+    "Marigold": {
+      "raw_abs_rel": 0.6527,
+      "raw_rmse": 0.5408,
+      "raw_d1.25": 0.0,
+      "scale_factor": 3.046,
+      "aligned_abs_rel": 0.5151,
+      "aligned_rmse": 0.5849,
+      "aligned_d1.25": 0.195,
+      "inference_time_s": 28.165
+    },
+    "MoGe": {
+      "raw_abs_rel": 3.3432,
+      "raw_rmse": 2.9129,
+      "raw_d1.25": 0.0,
+      "scale_factor": 0.227,
+      "aligned_abs_rel": 0.0236,
+      "aligned_rmse": 0.021,
+      "aligned_d1.25": 0.9999,
+      "inference_time_s": 2.983
+    }
+  },
+  "car_geometry": {
+    "DA2_Metric": {
+      "raw_abs_rel": 0.0612,
+      "raw_rmse": 0.4506,
+      "raw_d1.25": 0.9674,
+      "scale_factor": 1.048,
+      "aligned_abs_rel": 0.0483,
+      "aligned_rmse": 0.3613,
+      "aligned_d1.25": 0.9839,
+      "inference_time_s": 0.82
+    },
+    "DepthPro": {
+      "raw_abs_rel": 0.268,
+      "raw_rmse": 1.1812,
+      "raw_d1.25": 0.1008,
+      "scale_factor": 1.342,
+      "aligned_abs_rel": 0.0656,
+      "aligned_rmse": 0.4794,
+      "aligned_d1.25": 0.9557,
+      "inference_time_s": 6.951
+    },
+    "Marigold": {
+      "raw_abs_rel": 0.9386,
+      "raw_rmse": 3.294,
+      "raw_d1.25": 0.0,
+      "scale_factor": 20.328,
+      "aligned_abs_rel": 0.3325,
+      "aligned_rmse": 2.8384,
+      "aligned_d1.25": 0.6187,
+      "inference_time_s": 30.756
+    },
+    "MoGe": {
+      "raw_abs_rel": 0.2743,
+      "raw_rmse": 1.0337,
+      "raw_d1.25": 0.0003,
+      "scale_factor": 1.372,
+      "aligned_abs_rel": 0.022,
+      "aligned_rmse": 0.181,
+      "aligned_d1.25": 0.9996,
+      "inference_time_s": 2.985
+    }
+  },
+  "room_scale": {
+    "DA2_Metric": {
+      "raw_abs_rel": 0.3479,
+      "raw_rmse": 1.2305,
+      "raw_d1.25": 0.0675,
+      "scale_factor": 0.727,
+      "aligned_abs_rel": 0.0432,
+      "aligned_rmse": 0.2755,
+      "aligned_d1.25": 0.9937,
+      "inference_time_s": 0.77
+    },
+    "DepthPro": {
+      "raw_abs_rel": 0.1578,
+      "raw_rmse": 0.5655,
+      "raw_d1.25": 0.9998,
+      "scale_factor": 0.884,
+      "aligned_abs_rel": 0.0484,
+      "aligned_rmse": 0.1652,
+      "aligned_d1.25": 0.9999,
+      "inference_time_s": 7.812
+    },
+    "Marigold": {
+      "raw_abs_rel": 0.9085,
+      "raw_rmse": 3.4197,
+      "raw_d1.25": 0.0,
+      "scale_factor": 10.495,
+      "aligned_abs_rel": 0.329,
+      "aligned_rmse": 1.4136,
+      "aligned_d1.25": 0.3161,
+      "inference_time_s": 27.246
+    },
+    "MoGe": {
+      "raw_abs_rel": 0.0648,
+      "raw_rmse": 0.2521,
+      "raw_d1.25": 0.9993,
+      "scale_factor": 1.05,
+      "aligned_abs_rel": 0.0297,
+      "aligned_rmse": 0.1299,
+      "aligned_d1.25": 0.9994,
+      "inference_time_s": 3.01
+    }
+  }
+}

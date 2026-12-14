@@ -320,7 +320,7 @@ def export_physics_usda(proxies: list[dict[str, Any]], out_path: Path) -> None:
 # Controlled Synthetic Ground-Truth Fixture (Analytical Ray-Box Intersection)
 # ---------------------------------------------------------------------------
 
-def generate_fixture(fixture_dir: Path, width: int = 320, height: int = 240) -> dict[str, Any]:
+def generate_fixture(fixture_dir: Path, width: int = 320, height: int = 240, **kwargs) -> dict[str, Any]:
     """Generate a controlled synthetic desk scene with exact analytical depth, normals, and labels."""
     fixture_dir.mkdir(parents=True, exist_ok=True)
 
@@ -341,30 +341,78 @@ def generate_fixture(fixture_dir: Path, width: int = 320, height: int = 240) -> 
     R_wc = np.stack([x_axis, y_axis, z_axis], axis=1)
     t_wc = cam_pos
 
-    # Ground-truth AABB objects in world frame (meters, Z-up)
-    gt_objects = [
-        {
-            "id": 1,
-            "name": "wood_support_slab",
-            "min": np.array([-0.45, -0.30, -0.04]),
-            "max": np.array([0.45, 0.30, 0.00]),
-            "color": np.array([175, 128, 82], dtype=np.float64),
-        },
-        {
-            "id": 2,
-            "name": "blue_rectangular_block",
-            "min": np.array([-0.20, -0.08, 0.00]),
-            "max": np.array([-0.04, 0.08, 0.12]),
-            "color": np.array([48, 112, 220], dtype=np.float64),
-        },
-        {
-            "id": 3,
-            "name": "orange_rectangular_block",
-            "min": np.array([0.06, -0.06, 0.00]),
-            "max": np.array([0.22, 0.10, 0.09]),
-            "color": np.array([235, 125, 42], dtype=np.float64),
-        },
-    ]
+    # Scene-specific AABB objects in world frame (meters, Z-up)
+    scenes = {
+        "baseline": [
+            {"id": 1, "name": "wood_support_slab", "min": [-0.45, -0.30, -0.04], "max": [0.45, 0.30, 0.00], "color": [175, 128, 82], "mat": "opaque"},
+            {"id": 2, "name": "blue_rectangular_block", "min": [-0.20, -0.08, 0.00], "max": [-0.04, 0.08, 0.12], "color": [48, 112, 220], "mat": "opaque"},
+            {"id": 3, "name": "orange_rectangular_block", "min": [0.06, -0.06, 0.00], "max": [0.22, 0.10, 0.09], "color": [235, 125, 42], "mat": "opaque"},
+        ],
+        "glass_mirrors": [
+            {"id": 1, "name": "white_tabletop", "min": [-0.5, -0.5, -0.04], "max": [0.5, 0.5, 0.00], "color": [240, 240, 240], "mat": "opaque"},
+            {"id": 2, "name": "red_opaque_block", "min": [0.1, -0.1, 0.0], "max": [0.2, 0.1, 0.2], "color": [220, 40, 40], "mat": "opaque"},
+            {"id": 3, "name": "vertical_mirror_panel", "min": [0.3, -0.25, 0.0], "max": [0.32, 0.25, 0.4], "color": [180, 200, 220], "mat": "mirror"},
+            {"id": 4, "name": "transparent_glass_pane", "min": [-0.25, -0.2, 0.0], "max": [-0.23, 0.2, 0.3], "color": [240, 250, 255], "mat": "glass"},
+            {"id": 5, "name": "green_block_behind_glass", "min": [-0.45, -0.1, 0.0], "max": [-0.35, 0.1, 0.15], "color": [40, 180, 40], "mat": "opaque"},
+        ],
+        "stack_flush": [
+            {"id": 1, "name": "wood_table", "min": [-0.4, -0.4, -0.02], "max": [0.4, 0.4, 0.00], "color": [150, 100, 50], "mat": "opaque"},
+            {"id": 2, "name": "stack_bottom_red", "min": [-0.1, -0.1, 0.0], "max": [0.1, 0.1, 0.1], "color": [200, 30, 30], "mat": "opaque"},
+            {"id": 3, "name": "stack_middle_green_flush", "min": [-0.1, -0.1, 0.1], "max": [0.1, 0.1, 0.2], "color": [30, 200, 30], "mat": "opaque"},
+            {"id": 4, "name": "stack_top_blue_flush", "min": [-0.1, -0.1, 0.2], "max": [0.1, 0.1, 0.3], "color": [30, 30, 200], "mat": "opaque"},
+        ],
+        "car_geometry": [
+            {"id": 1, "name": "asphalt_ground", "min": [-5, -5, -0.1], "max": [5, 5, 0.0], "color": [60, 60, 60], "mat": "opaque"},
+            {"id": 2, "name": "car_body_teal", "min": [-1.1, -0.5, 0.2], "max": [1.1, 0.5, 0.6], "color": [20, 120, 130], "mat": "opaque"},
+            {"id": 3, "name": "car_cabin_teal", "min": [-0.5, -0.45, 0.6], "max": [0.5, 0.45, 1.0], "color": [20, 120, 130], "mat": "opaque"},
+            {"id": 4, "name": "car_windshield", "min": [0.5, -0.4, 0.65], "max": [0.55, 0.4, 0.95], "color": [180, 220, 240], "mat": "glass"},
+            {"id": 5, "name": "car_wheel_front", "min": [0.6, -0.55, 0.0], "max": [1.0, -0.45, 0.4], "color": [30, 30, 30], "mat": "opaque"},
+            {"id": 6, "name": "car_wheel_rear", "min": [-1.0, -0.55, 0.0], "max": [-0.6, -0.45, 0.4], "color": [30, 30, 30], "mat": "opaque"},
+        ],
+        "room_scale": [
+            {"id": 1, "name": "wood_floor", "min": [-3, -3, -0.05], "max": [3, 3, 0.0], "color": [180, 140, 100], "mat": "opaque"},
+            {"id": 2, "name": "back_wall", "min": [-3, 2.95, 0.0], "max": [3, 3.05, 2.8], "color": [230, 230, 220], "mat": "opaque"},
+            {"id": 3, "name": "left_wall", "min": [-3.05, -3, 0.0], "max": [-2.95, 3.05, 2.8], "color": [220, 210, 190], "mat": "opaque"},
+            {"id": 4, "name": "ceiling", "min": [-3, -3, 2.8], "max": [3, 3, 2.85], "color": [240, 240, 240], "mat": "opaque"},
+            {"id": 5, "name": "dining_table", "min": [-0.6, -0.6, 0.0], "max": [0.6, 0.6, 0.75], "color": [100, 60, 20], "mat": "opaque"},
+            {"id": 6, "name": "sofa_base", "min": [1.2, 0.5, 0.0], "max": [2.2, 1.8, 0.4], "color": [80, 80, 160], "mat": "opaque"},
+            {"id": 7, "name": "sofa_back", "min": [2.1, 0.5, 0.0], "max": [2.3, 1.8, 0.9], "color": [80, 80, 160], "mat": "opaque"},
+        ]
+    }
+
+    scene_type = "baseline"
+    if "scene_type" in kwargs:
+        scene_type = kwargs["scene_type"]
+    gt_objects = []
+    for o in scenes[scene_type]:
+        gt_objects.append({
+            "id": o["id"], "name": o["name"],
+            "min": np.array(o["min"]), "max": np.array(o["max"]),
+            "color": np.array(o["color"], dtype=np.float64),
+            "mat": o["mat"]
+        })
+
+    # Adjust camera for room scale
+    if scene_type == "car_geometry":
+        cam_pos = np.array([2.2, -3.5, 1.6], dtype=np.float64)
+        target = np.array([0.0, 0.0, 0.4], dtype=np.float64)
+        z_axis = target - cam_pos
+        z_axis /= np.linalg.norm(z_axis)
+        x_axis = np.cross(z_axis, world_up)
+        x_axis /= np.linalg.norm(x_axis)
+        y_axis = np.cross(z_axis, x_axis)
+        R_wc = np.stack([x_axis, y_axis, z_axis], axis=1)
+        t_wc = cam_pos
+    elif scene_type == "room_scale":
+        cam_pos = np.array([-2.2, -2.2, 1.5], dtype=np.float64)
+        target = np.array([0.0, 0.0, 1.0], dtype=np.float64)
+        z_axis = target - cam_pos
+        z_axis /= np.linalg.norm(z_axis)
+        x_axis = np.cross(z_axis, world_up)
+        x_axis /= np.linalg.norm(x_axis)
+        y_axis = np.cross(z_axis, x_axis)
+        R_wc = np.stack([x_axis, y_axis, z_axis], axis=1)
+        t_wc = cam_pos
 
     u, v = np.meshgrid(np.arange(width, dtype=np.float64), np.arange(height, dtype=np.float64))
     rays_c = np.stack([(u - cx) / fx, (v - cy) / fy, np.ones_like(u)], axis=-1)
@@ -378,33 +426,95 @@ def generate_fixture(fixture_dir: Path, width: int = 320, height: int = 240) -> 
     light_dir = np.array([0.35, -0.45, 0.82], dtype=np.float64)
     light_dir /= np.linalg.norm(light_dir)
 
-    for obj in gt_objects:
-        bmin, bmax = obj["min"], obj["max"]
-        inv_d = np.where(np.abs(rays_w) > 1e-12, 1.0 / np.where(np.abs(rays_w) > 1e-12, rays_w, 1.0), 1e12)
-        t0 = (bmin[None, None, :] - t_wc[None, None, :]) * inv_d
-        t1 = (bmax[None, None, :] - t_wc[None, None, :]) * inv_d
-        tmin = np.minimum(t0, t1)
-        tmax = np.maximum(t0, t1)
-        t_enter = np.max(tmin, axis=-1)
-        t_exit = np.min(tmax, axis=-1)
-        hit = (t_exit >= np.maximum(t_enter, 0.05)) & (t_enter < depth_m)
-        if not np.any(hit):
-            continue
+    # Vectorized 1-bounce raytracer for adversarial materials
+    def intersect_scene(origins, directions, skip_id=None):
+        b_depth = np.full(origins.shape[:-1], np.inf)
+        b_id = np.zeros(origins.shape[:-1], dtype=np.int32)
+        b_norm = np.zeros_like(directions)
+        b_col = np.zeros_like(directions)
+        b_mat = np.empty(origins.shape[:-1], dtype=object)
+        b_mat[:] = "none"
 
-        depth_m[hit] = t_enter[hit]
-        labels[hit] = obj["id"]
+        for obj in gt_objects:
+            if obj["id"] == skip_id:
+                continue
+            bmin, bmax = obj["min"], obj["max"]
+            inv_d = np.where(np.abs(directions) > 1e-12, 1.0 / np.where(np.abs(directions) > 1e-12, directions, 1.0), 1e12)
+            t0 = (bmin - origins) * inv_d
+            t1 = (bmax - origins) * inv_d
+            tmin = np.minimum(t0, t1)
+            tmax = np.maximum(t0, t1)
+            t_enter = np.max(tmin, axis=-1)
+            t_exit = np.min(tmax, axis=-1)
+            hit = (t_exit >= np.maximum(t_enter, 0.01)) & (t_enter < b_depth)
+            if not np.any(hit):
+                continue
 
-        # Surface normal from which slab plane was entered
-        enter_axis = np.argmax(tmin, axis=-1)
-        n_hit = np.zeros((height, width, 3), dtype=np.float64)
-        for ax in range(3):
-            m_ax = hit & (enter_axis == ax)
-            sign = -np.sign(rays_w[m_ax, ax])
-            n_hit[m_ax, ax] = sign
-        normals_w[hit] = n_hit[hit]
+            b_depth[hit] = t_enter[hit]
+            b_id[hit] = obj["id"]
+            b_col[hit] = obj["color"]
+            b_mat[hit] = obj.get("mat", "opaque")
 
-        shade = 0.35 + 0.65 * np.clip(np.sum(n_hit * light_dir[None, None, :], axis=-1), 0.0, 1.0)
-        rgb[hit] = np.clip(obj["color"][None, None, :] * shade[..., None], 0, 255)[hit]
+            enter_axis = np.argmax(tmin, axis=-1)
+            n_hit = np.zeros_like(directions)
+            for ax in range(3):
+                m_ax = hit & (enter_axis == ax)
+                sign = -np.sign(directions[m_ax, ax])
+                n_hit[m_ax, ax] = sign
+            b_norm[hit] = n_hit[hit]
+
+        return b_depth, b_id, b_norm, b_col, b_mat
+
+    def shade(normal, base_color):
+        s = 0.35 + 0.65 * np.clip(np.sum(normal * light_dir, axis=-1), 0.0, 1.0)
+        return np.clip(base_color * s[..., None], 0, 255)
+
+    # Pass 1: primary rays
+    p_depth, p_id, p_norm, p_col, p_mat = intersect_scene(t_wc[None, None, :] + np.zeros_like(rays_w), rays_w)
+
+    depth_m = np.where(np.isfinite(p_depth), p_depth, 0.0).astype(np.float32)
+    labels = p_id
+    normals_w = p_norm
+
+    # Resolve colors
+    hit_mask = p_id > 0
+    opaque = hit_mask & (p_mat == "opaque")
+    mirror = hit_mask & (p_mat == "mirror")
+    glass = hit_mask & (p_mat == "glass")
+
+    rgb[opaque] = shade(p_norm[opaque], p_col[opaque])
+
+    # Mirrors: reflect and trace secondary
+    if np.any(mirror):
+        m_origins = t_wc[None, None, :] + rays_w * np.nan_to_num(p_depth, nan=0.0, posinf=0.0)[..., None]
+        m_origins = m_origins[mirror]
+        d_dot_n = np.sum(rays_w[mirror] * p_norm[mirror], axis=-1, keepdims=True)
+        refl_dir = rays_w[mirror] - 2.0 * d_dot_n * p_norm[mirror]
+        # push origin slightly off surface
+        m_origins = m_origins + refl_dir * 0.001
+
+        s_depth, s_id, s_norm, s_col, s_mat = intersect_scene(m_origins, refl_dir)
+        s_hit = s_id > 0
+        refl_color = np.full_like(s_col, 240.0) # default background
+        refl_color[s_hit] = shade(s_norm[s_hit], s_col[s_hit])
+
+        # slightly tint mirror blue-ish
+        rgb[mirror] = np.clip(refl_color * 0.9 + np.array([10, 15, 20]), 0, 255)
+
+    # Glass: trace continuing ray
+    if np.any(glass):
+        g_origins = t_wc[None, None, :] + rays_w * np.nan_to_num(p_depth, nan=0.0, posinf=0.0)[..., None]
+        g_origins = g_origins[glass]
+        cont_dir = rays_w[glass]
+        g_origins = g_origins + cont_dir * 0.05 # push through the thin pane
+
+        s_depth, s_id, s_norm, s_col, s_mat = intersect_scene(g_origins, cont_dir)
+        s_hit = s_id > 0
+        behind_color = np.full_like(s_col, 240.0)
+        behind_color[s_hit] = shade(s_norm[s_hit], s_col[s_hit])
+
+        # blend glass tint with what's behind
+        rgb[glass] = np.clip(behind_color * 0.75 + np.array([40, 50, 60]), 0, 255)
 
     valid = np.isfinite(depth_m)
     depth_out = np.where(valid, depth_m, 0.0).astype(np.float32)
